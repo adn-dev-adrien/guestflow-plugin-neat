@@ -127,6 +127,8 @@ test('rule 1: one press writes the weather key and the Neat card together', asyn
 
   fireEvent.change(screen.getByLabelText('Marge sur la prime Neat (%)'), { target: { value: '18' } });
   // The weather key is on the Météo-France page; the Neat draft survives the switch (rule 5).
+  // GuestFlow shows the list beside the plugin's page before « Mises à jour », and behind the back arrow since.
+  if (!screen.queryByRole('link', { name: /Météo-France/ })) fireEvent.click(screen.getByRole('button', { name: /Retour/ }));
   fireEvent.click(await screen.findByRole('link', { name: /Météo-France/ }));
   fireEvent.change(await screen.findByLabelText('Clé Météo-France (Vigilance)'), { target: { value: 'k-123' } });
   await waitFor(() => expect(saveButton()).toBeEnabled());
