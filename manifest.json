@@ -1,7 +1,7 @@
 {
   "id": "neat",
   "name": "Assurance annulation Neat",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Souscription automatique de l’assurance annulation.",
   "icon": "umbrella",
   "group": "payment-insurance",
@@ -10,7 +10,7 @@
   ],
   "requires": [],
   "guestflow": ">=3.10.0",
-  "sdk": "^2.97.0",
+  "sdk": "^2.102.0",
   "changelog": {
     "1.0.0": [
       "Première version publiée en paquet."
@@ -95,6 +95,10 @@
       "Le montant assuré suit ce que le client paie après remise ou code promo ; une ligne à 0 € non offerte n'est plus souscrite.",
       "Un séjour réglé par échéances est assuré dès la première échéance payée.",
       "Demande le SDK 2.97.0 de GuestFlow."
+    ],
+    "1.5.1": [
+      "L'interface du plugin est reconstruite avec des outils à jour ; rien ne change à l'écran.",
+      "Demande le SDK 2.102.0 de GuestFlow."
     ]
   }
 }
