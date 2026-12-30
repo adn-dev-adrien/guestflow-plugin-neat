@@ -59,6 +59,7 @@ import { pluginsApi } from '../../../services/pluginsApi';
 import { settingsApi } from '../../../services/settingsApi';
 import PluginsPage from '../../../pages/PluginsPage';
 import { CONFIGURED_SETTINGS } from './neatSectionFixtures';
+import { lacksPlugins } from '../../sdk/testing';
 
 const api = { ...pluginsApi, ...settingsApi };
 
@@ -121,7 +122,7 @@ test('rule 1: a change inside the Neat card enables the bar’s Save, which writ
 
 // Rule 1 — the cards of the page are saved by the same press. The weather key is the weather
 // plugin's own setting since specs/plugins/plugins-phase-1-sdk.md rule 7: it no longer rides /api/settings.
-test('rule 1: one press writes the weather key and the Neat card together', async () => {
+test.skipIf(lacksPlugins(['weather-alerts']))('rule 1: one press writes the weather key and the Neat card together', async () => {
   renderPage();
   await screen.findByText('Connectée — staging');
 
